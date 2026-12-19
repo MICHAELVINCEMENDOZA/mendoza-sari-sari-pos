@@ -12,7 +12,7 @@ async function upsertUser({ username, password, fullName, role }) {
     fullName,
     role,
   ]);
-  console.log(`Created ${role} user "${username}" with password "${password}"`);
+  console.log(`Created ${role} user "${username}".`);
 }
 
 async function upsertCategory(name) {
@@ -42,8 +42,18 @@ async function upsertProduct(p) {
 }
 
 async function main() {
-  await upsertUser({ username: 'admin', password: 'admin123', fullName: 'Store Owner', role: 'admin' });
-  await upsertUser({ username: 'cashier1', password: 'cashier123', fullName: 'Juana Cruz', role: 'sales_rep' });
+  await upsertUser({
+    username: 'admin',
+    password: process.env.SEED_ADMIN_PASSWORD || 'admin123',
+    fullName: 'Store Owner',
+    role: 'admin',
+  });
+  await upsertUser({
+    username: 'cashier1',
+    password: process.env.SEED_CASHIER_PASSWORD || 'cashier123',
+    fullName: 'Juana Cruz',
+    role: 'sales_rep',
+  });
 
   await query('UPDATE products SET active = FALSE');
 

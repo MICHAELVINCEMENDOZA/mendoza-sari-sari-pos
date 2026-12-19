@@ -17,7 +17,7 @@ A point-of-sale system for a small sari-sari store, with separate **Admin** and 
 
 **Accounts**
 - Login at `/login`
-- Self-registration at `/register` — anyone can register as Cashier; registering as Admin additionally requires a secret setup code (see [Environment variables](#environment-variables))
+- Self-registration at `/register` — anyone can register as Cashier; the first Admin account is created by seeding the database
 
 ## Tech stack
 
@@ -72,7 +72,8 @@ vercel.json               # Vercel routing + function config
    | `PORT` | no | Local dev server port (default `3000`) |
    | `SESSION_SECRET` | yes | Any long random string — signs the session cookie |
    | `POSTGRES_URL` | yes | Postgres connection string |
-   | `ADMIN_SIGNUP_CODE` | no | Secret code required to self-register as Admin via `/register`. Leave blank to disable admin self-registration (Cashier registration still works; admins are then created from the Admin ▸ Users page) |
+   | `SEED_ADMIN_PASSWORD` | no | Overrides the default `admin` account password when running `npm run seed`. Set a strong unique password before seeding production. |
+   | `SEED_CASHIER_PASSWORD` | no | Overrides the default `cashier1` account password when running `npm run seed`. Set a strong unique password before seeding production. |
 
    To point `POSTGRES_URL` at a Vercel Postgres database before it's deployed, create the database in the Vercel dashboard first (see [Deployment](#deployment-to-vercel) below), then run:
 
@@ -97,7 +98,7 @@ vercel.json               # Vercel routing + function config
    | Admin | `admin` | `admin123` |
    | Sales Rep | `cashier1` | `cashier123` |
 
-   **Change these passwords (or re-seed with different ones) before using this with real data.**
+   These defaults are for local development only. Set `SEED_ADMIN_PASSWORD` and `SEED_CASHIER_PASSWORD` before seeding a production database.
 
 4. **Run the app**
 
@@ -124,7 +125,6 @@ vercel.json               # Vercel routing + function config
 4. **Set the remaining environment variables**
    In your project's **Settings ▸ Environment Variables**, add:
    - `SESSION_SECRET` — a long random string (e.g. `openssl rand -hex 32`)
-   - `ADMIN_SIGNUP_CODE` *(optional)* — a secret code for admin self-registration; share it out-of-band with whoever should be able to register as an admin, never in the app itself
 
    Redeploy after adding/changing env vars so they take effect.
 
@@ -137,7 +137,7 @@ vercel.json               # Vercel routing + function config
    node -r dotenv/config src/db/seed.js dotenv_config_path=.env.production.local
    ```
 
-   Alternatively, skip seeding and just use `/register` to create your first Admin account (requires `ADMIN_SIGNUP_CODE` to be set).
+   Set `SEED_ADMIN_PASSWORD` and `SEED_CASHIER_PASSWORD` in the production environment before seeding. The `admin` and `cashier1` accounts are created with those passwords; do not use the local defaults in production.
 
 6. **Visit your deployment** — Vercel gives you a `*.vercel.app` URL (or your custom domain). Log in or register, and you're running.
 
