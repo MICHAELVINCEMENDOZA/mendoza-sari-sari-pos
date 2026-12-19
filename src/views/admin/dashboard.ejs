@@ -1,0 +1,165 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container">
+  <section class="mcdo-dashboard-header">
+    <div>
+      <p class="mcdo-eyebrow">McDonald's Management</p>
+      <h1>Store Dashboard</h1>
+      <p>Overview of today's sales, menu performance, inventory, and transactions.</p>
+    </div>
+    <div class="mcdo-mark" aria-label="McDonald's golden arches">M</div>
+  </section>
+
+  <div class="dashboard-actions">
+    <a href="/admin/products" class="dashboard-action">
+      <span class="dashboard-action-icon">🍔</span>
+      <span><strong>Menu</strong><small>Manage products</small></span>
+    </a>
+    <a href="/admin/inventory-reports" class="dashboard-action">
+      <span class="dashboard-action-icon">📦</span>
+      <span><strong>Inventory</strong><small>Check stock reports</small></span>
+    </a>
+    <a href="/admin/sales" class="dashboard-action">
+      <span class="dashboard-action-icon">🧾</span>
+      <span><strong>Sales</strong><small>Review transactions</small></span>
+    </a>
+    <a href="/admin/users" class="dashboard-action">
+      <span class="dashboard-action-icon">👥</span>
+      <span><strong>Team</strong><small>Manage staff accounts</small></span>
+    </a>
+  </div>
+
+  <section class="card menu-preview">
+    <div class="menu-preview-header">
+      <div>
+        <p class="mcdo-eyebrow">Featured menu</p>
+        <h2>Food &amp; Drinks</h2>
+      </div>
+      <a href="/admin/products" class="btn btn-secondary">Manage Menu</a>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Big Mac</strong><span>₱180.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Cheeseburger</strong><span>₱89.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Quarter Pounder</strong><span>₱199.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>Chicken McDo</strong><span>₱109.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>McCrispy Chicken</strong><span>₱149.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍟</span><strong>World Famous Fries</strong><span>₱65.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🥤</span><strong>Coke</strong><span>₱55.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍦</span><strong>McFlurry</strong><span>₱79.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🥧</span><strong>Apple Pie</strong><span>₱49.00</span></div>
+    </div>
+  </section>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-label">Today</div>
+      <div class="stat-value"><%= peso(todayTotal.total) %></div>
+      <div class="stat-sub"><%= todayTotal.count %> transaction<%= todayTotal.count === 1 ? '' : 's' %></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Last 7 Days</div>
+      <div class="stat-value"><%= peso(weekTotal.total) %></div>
+      <div class="stat-sub"><%= weekTotal.count %> transaction<%= weekTotal.count === 1 ? '' : 's' %></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">This Month</div>
+      <div class="stat-value"><%= peso(monthTotal.total) %></div>
+      <div class="stat-sub"><%= monthTotal.count %> transaction<%= monthTotal.count === 1 ? '' : 's' %></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Sales Trend (7 days)</h2>
+      <canvas id="salesTrendChart" height="220"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Top Products (30 days)</h2>
+      <% if (topProducts.length === 0) { %>
+        <p class="muted">No sales recorded yet.</p>
+      <% } else { %>
+        <table class="table">
+          <thead><tr><th>Product</th><th>Units</th><th>Revenue</th></tr></thead>
+          <tbody>
+            <% topProducts.forEach(p => { %>
+              <tr>
+                <td><%= p.product_name %></td>
+                <td><%= p.units_sold %></td>
+                <td><%= peso(p.revenue) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Low Stock Alerts</h2>
+      <% if (lowStock.length === 0) { %>
+        <p class="muted">All products are sufficiently stocked.</p>
+      <% } else { %>
+        <table class="table">
+          <thead><tr><th>Product</th><th>Stock</th><th>Reorder Level</th></tr></thead>
+          <tbody>
+            <% lowStock.forEach(p => { %>
+              <tr class="<%= p.stock_quantity === 0 ? 'row-danger' : 'row-warning' %>">
+                <td><%= p.name %></td>
+                <td><%= p.stock_quantity %> <%= p.unit %></td>
+                <td><%= p.reorder_level %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+
+    <div class="card">
+      <h2>Recent Transactions</h2>
+      <% if (recentSales.length === 0) { %>
+        <p class="muted">No transactions yet.</p>
+      <% } else { %>
+        <table class="table">
+          <thead><tr><th>Receipt</th><th>Cashier</th><th>Total</th><th>When</th></tr></thead>
+          <tbody>
+            <% recentSales.forEach(s => { %>
+              <tr>
+                <td><a href="/admin/sales/<%= s.id %>"><%= s.receipt_no %></a></td>
+                <td><%= s.cashier %></td>
+                <td><%= peso(s.total_amount) %></td>
+                <td><%= s.created_at %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<script src="/js/vendor/chart.umd.min.js"></script>
+<script>
+  const trendData = <%- JSON.stringify(trendData) %>;
+  const ctx = document.getElementById('salesTrendChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: trendData.map(d => d.day.slice(5)),
+      datasets: [{
+        label: 'Sales (₱)',
+        data: trendData.map(d => d.total),
+        borderColor: '#da291c',
+        backgroundColor: 'rgba(255, 188, 13, 0.18)',
+        tension: 0.3,
+        fill: true,
+      }],
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true } },
+    },
+  });
+</script>
+<%- include('../partials/foot') %>

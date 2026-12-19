@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container staff-dashboard">
+  <section class="card">
+    <p class="muted">McDonald's</p>
+    <h1>Welcome, <%= currentUser.fullName %></h1>
+    <p>Ready to get started?</p>
+    <div class="staff-dashboard-actions">
+      <a class="btn btn-primary" href="/pos">Start a sale</a>
+      <a class="btn btn-secondary" href="/pos/inventory">View inventory</a>
+    </div>
+  </section>
+
+  <section class="card menu-preview">
+    <div class="menu-preview-header">
+      <div>
+        <p class="mcdo-eyebrow">Today's menu</p>
+        <h2>Food &amp; Drinks</h2>
+      </div>
+      <a href="/pos" class="btn btn-secondary">Open POS</a>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Big Mac</strong><span>₱180.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Cheeseburger</strong><span>₱89.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Quarter Pounder</strong><span>₱199.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>Chicken McDo</strong><span>₱109.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>McCrispy Chicken</strong><span>₱149.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍟</span><strong>World Famous Fries</strong><span>₱65.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🥤</span><strong>Coke</strong><span>₱55.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍦</span><strong>McFlurry</strong><span>₱79.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🥧</span><strong>Apple Pie</strong><span>₱49.00</span></div>
+    </div>
+  </section>
+</main>
+<%- include('../partials/foot') %>

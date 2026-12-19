@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+<main class="container menu-page">
+  <div class="card">
+    <h1><%= typeof title !== 'undefined' && title ? title : 'Error' %></h1>
+    <p><%= typeof message !== 'undefined' && message ? message : 'Something went wrong.' %></p>
+    <a href="/menu" class="btn btn-primary">View Full Menu</a>
+  </div>
+
+  <section class="mcdo-dashboard-header">
+    <div>
+      <p class="mcdo-eyebrow">McDonald's</p>
+      <h1>Food &amp; Drinks Menu</h1>
+      <p>Our popular foods, drinks, and desserts.</p>
+    </div>
+    <div class="mcdo-mark" aria-label="McDonald's golden arches">M</div>
+  </section>
+
+  <section class="card menu-preview">
+    <h2>Burgers</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Big Mac</strong><span>₱180.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Cheeseburger</strong><span>₱89.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍔</span><strong>Quarter Pounder</strong><span>₱199.00</span></div>
+    </div>
+  </section>
+
+  <section class="card menu-preview">
+    <h2>Chicken &amp; Sides</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>Chicken McDo</strong><span>₱109.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>McCrispy Chicken</strong><span>₱149.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍗</span><strong>Chicken McNuggets (6 pcs)</strong><span>₱129.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍟</span><strong>World Famous Fries</strong><span>₱65.00</span></div>
+    </div>
+  </section>
+
+  <section class="card menu-preview">
+    <h2>Drinks &amp; Desserts</h2>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="menu-icon">🥤</span><strong>Coke</strong><span>₱55.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🍦</span><strong>McFlurry</strong><span>₱79.00</span></div>
+      <div class="menu-item"><span class="menu-icon">🥧</span><strong>Apple Pie</strong><span>₱49.00</span></div>
+    </div>
+  </section>
+</main>
+<%- include('partials/foot') %>

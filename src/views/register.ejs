@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<div class="login-page">
+  <form method="POST" action="/register" class="login-card">
+    <h1>🍟 McDonald's</h1>
+    <p class="auth-intro">Create an account</p>
+    <% if (flash && flash.error) { %><div class="alert alert-error"><%= flash.error %></div><% } %>
+
+    <label>Full Name
+      <input type="text" name="full_name" required autofocus />
+    </label>
+    <label>Username
+      <input type="text" name="username" required />
+    </label>
+    <label>Password
+      <input type="password" name="password" required minlength="6" />
+    </label>
+    <label>Confirm Password
+      <input type="password" name="confirm_password" required minlength="6" />
+    </label>
+    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    <p class="muted" style="text-align: center; margin: 0;">
+      Already have an account? <a href="/login">Login</a>
+    </p>
+  </form>
+</div>
+<%- include('partials/foot') %>
