@@ -132,8 +132,14 @@ vercel.json               # Vercel routing + function config
    Pull the production env vars locally and run the seed script once against the real database:
 
    ```bash
-   vercel env pull .env.production.local
-   # ensure POSTGRES_URL in that file is loaded, then:
+   vercel env pull .env.production.local --environment production
+   ```
+
+   Vercel does not download secret values, so enter the seed passwords locally in PowerShell before running the seed:
+
+   ```powershell
+   $env:SEED_ADMIN_PASSWORD = Read-Host "New admin password"
+   $env:SEED_CASHIER_PASSWORD = Read-Host "New cashier password"
    node -r dotenv/config src/db/seed.js dotenv_config_path=.env.production.local
    ```
 
